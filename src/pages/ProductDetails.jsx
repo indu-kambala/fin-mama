@@ -3,6 +3,11 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { products } from '../data/products';
+import { formatPriceWithCommas, usdToInr } from '../utils/currency';
+import ProductSpecifications from '../components/ProductSpecifications';
+import ReviewsSection from '../components/ReviewsSection';
+import AIChatWidget from '../components/AIChatWidget';
+import FrequentlyBought from '../components/FrequentlyBought';
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -139,11 +144,11 @@ const ProductDetails = () => {
 
             <div className="flex items-center space-x-4 mb-6">
               <span className="text-3xl font-bold text-brown-800 dark:text-beige-200">
-                ${product.price.toFixed(2)}
+                {formatPriceWithCommas(usdToInr(product.price))}
               </span>
               {product.originalPrice && (
                 <span className="text-xl text-brown-400 dark:text-beige-500 line-through">
-                  ${product.originalPrice.toFixed(2)}
+                  {formatPriceWithCommas(usdToInr(product.originalPrice))}
                 </span>
               )}
             </div>
@@ -207,7 +212,7 @@ const ProductDetails = () => {
               onClick={handleAddToCart}
               className="w-full bg-brown-600 dark:bg-beige-400 text-beige-50 dark:text-brown-900 py-4 rounded-lg font-semibold text-lg hover:bg-brown-700 dark:hover:bg-beige-300 transition-colors mb-4"
             >
-              Add to Cart - ${(product.price * quantity).toFixed(2)}
+              Add to Cart - {formatPriceWithCommas(usdToInr(product.price * quantity))}
             </button>
 
             {/* Additional Info */}
@@ -216,7 +221,7 @@ const ProductDetails = () => {
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
-                <span>Free shipping on orders over $100</span>
+                <span>Free shipping on orders over ₹5,000</span>
               </div>
               <div className="flex items-center space-x-2">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -233,7 +238,23 @@ const ProductDetails = () => {
             </div>
           </div>
         </div>
+
+        {/* Product Specifications */}
+        <div className="mt-12">
+          <ProductSpecifications specifications={product.specifications} />
+        </div>
+
+        {/* Reviews Section */}
+        <div className="mt-12">
+          <ReviewsSection productId={product.id} />
+        </div>
+
+        {/* Frequently Bought Together */}
+        <FrequentlyBought currentProductId={product.id} />
       </div>
+
+      {/* AI Chat Widget */}
+      <AIChatWidget productName={product.name} />
     </div>
   );
 };

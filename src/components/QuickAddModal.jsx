@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
+import { formatPriceWithCommas, usdToInr } from '../utils/currency';
 
 const QuickAddModal = ({ product, onClose }) => {
   const [selectedSize, setSelectedSize] = useState(product.sizes[0]);
@@ -68,11 +69,11 @@ const QuickAddModal = ({ product, onClose }) => {
             </h2>
             <div className="flex items-center space-x-2 mb-6">
               <span className="text-xl font-semibold text-brown-800 dark:text-beige-200">
-                ${product.price.toFixed(2)}
+                {formatPriceWithCommas(usdToInr(product.price))}
               </span>
               {product.originalPrice && (
                 <span className="text-brown-400 dark:text-beige-500 line-through">
-                  ${product.originalPrice.toFixed(2)}
+                  {formatPriceWithCommas(usdToInr(product.originalPrice))}
                 </span>
               )}
             </div>
@@ -152,7 +153,7 @@ const QuickAddModal = ({ product, onClose }) => {
               onClick={handleAddToCart}
               className="w-full bg-brown-600 dark:bg-beige-400 text-beige-50 dark:text-brown-900 py-4 rounded-lg font-semibold text-lg hover:bg-brown-700 dark:hover:bg-beige-300 transition-colors"
             >
-              Add to Cart - ${(product.price * quantity).toFixed(2)}
+              Add to Cart - {formatPriceWithCommas(usdToInr(product.price * quantity))}
             </button>
           </div>
         </motion.div>

@@ -181,7 +181,7 @@ const Home = () => {
                 whileTap={{ scale: 0.95 }}
               >
                 <Link
-                  to={`/products?category=maternity&type=${option.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  to={`/category/${option.name.toLowerCase().replace(/\s+/g, '-')}`}
                   className="block group"
                 >
                   <div className="relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 aspect-square group">
@@ -265,7 +265,7 @@ const Home = () => {
                 whileTap={{ scale: 0.95 }}
               >
                 <Link
-                  to={`/products?category=baby&type=${option.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  to={`/category/${option.name.toLowerCase().replace(/\s+/g, '-')}`}
                   className="block group"
                 >
                   <div className="relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 aspect-square group">

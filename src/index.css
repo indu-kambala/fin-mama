@@ -21,6 +21,48 @@
   .text-balance {
     text-wrap: balance;
   }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Advanced hover effects for filter tabs and size selector */
+@layer components {
+  .filter-tab-glow {
+    box-shadow: 0 0 20px rgba(154, 135, 116, 0.3);
+  }
+  
+  .filter-tab-glow:hover {
+    box-shadow: 0 0 30px rgba(154, 135, 116, 0.5), 0 0 40px rgba(154, 135, 116, 0.3);
+  }
+  
+  .size-button-glow {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .size-button-glow:hover {
+    transform: translateY(-4px) scale(1.1);
+    box-shadow: 0 10px 25px rgba(154, 135, 116, 0.4), 0 5px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .size-button-selected {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(154, 135, 116, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(154, 135, 116, 0.6), 0 0 40px rgba(154, 135, 116, 0.3);
+    }
+  }
 }
 
 /* Smooth scrolling */

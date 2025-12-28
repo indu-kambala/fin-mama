@@ -1,12 +1,14 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
+import { formatPriceWithCommas, usdToInr } from '../utils/currency';
 
 const Cart = () => {
   const { cart, removeFromCart, updateCartQuantity } = useApp();
+  const navigate = useNavigate();
 
-  const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const shipping = subtotal > 100 ? 0 : 10;
+  const subtotal = cart.reduce((sum, item) => sum + usdToInr(item.price) * item.quantity, 0);
+  const shipping = subtotal > 5000 ? 0 : 500;
   const total = subtotal + shipping;
 
   if (cart.length === 0) {
@@ -60,7 +62,7 @@ const Cart = () => {
                     Size: {item.size}
                   </p>
                   <p className="text-lg font-semibold text-brown-800 dark:text-beige-200 mb-4">
-                    ${item.price.toFixed(2)}
+                    {formatPriceWithCommas(usdToInr(item.price))}
                   </p>
                   <div className="flex items-center space-x-4">
                     <div className="flex items-center space-x-2">
@@ -92,7 +94,7 @@ const Cart = () => {
                 </div>
                 <div className="text-right">
                   <p className="text-xl font-bold text-brown-900 dark:text-beige-50">
-                    ${(item.price * item.quantity).toFixed(2)}
+                    {formatPriceWithCommas(usdToInr(item.price) * item.quantity)}
                   </p>
                 </div>
               </motion.div>
@@ -108,25 +110,28 @@ const Cart = () => {
               <div className="space-y-4 mb-6">
                 <div className="flex justify-between text-brown-700 dark:text-beige-300">
                   <span>Subtotal</span>
-                  <span>${subtotal.toFixed(2)}</span>
+                  <span>{formatPriceWithCommas(subtotal)}</span>
                 </div>
                 <div className="flex justify-between text-brown-700 dark:text-beige-300">
                   <span>Shipping</span>
-                  <span>{shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}</span>
+                  <span>{shipping === 0 ? 'Free' : formatPriceWithCommas(shipping)}</span>
                 </div>
-                {subtotal < 100 && (
+                {subtotal < 5000 && (
                   <p className="text-sm text-brown-600 dark:text-beige-400">
-                    Add ${(100 - subtotal).toFixed(2)} more for free shipping!
+                    Add {formatPriceWithCommas(5000 - subtotal)} more for free shipping!
                   </p>
                 )}
                 <div className="border-t border-brown-200 dark:border-brown-700 pt-4">
                   <div className="flex justify-between text-lg font-bold text-brown-900 dark:text-beige-50">
                     <span>Total</span>
-                    <span>${total.toFixed(2)}</span>
+                    <span>{formatPriceWithCommas(total)}</span>
                   </div>
                 </div>
               </div>
-              <button className="w-full bg-brown-600 dark:bg-beige-400 text-beige-50 dark:text-brown-900 py-4 rounded-lg font-semibold text-lg hover:bg-brown-700 dark:hover:bg-beige-300 transition-colors">
+              <button 
+                onClick={() => navigate('/checkout')}
+                className="w-full bg-brown-600 dark:bg-beige-400 text-beige-50 dark:text-brown-900 py-4 rounded-lg font-semibold text-lg hover:bg-brown-700 dark:hover:bg-beige-300 transition-colors"
+              >
                 Proceed to Checkout
               </button>
             </div>

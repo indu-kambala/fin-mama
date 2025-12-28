@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import QuickAddModal from './QuickAddModal';
+import { formatPriceWithCommas, usdToInr } from '../utils/currency';
 
 const ProductCard = ({ product, index = 0 }) => {
   const [isHovered, setIsHovered] = useState(false);
@@ -120,11 +121,11 @@ const ProductCard = ({ product, index = 0 }) => {
             </h3>
             <div className="flex items-center space-x-2">
               <span className="text-brown-800 dark:text-beige-200 font-semibold">
-                ${product.price.toFixed(2)}
+                {formatPriceWithCommas(usdToInr(product.price))}
               </span>
               {product.originalPrice && (
                 <span className="text-brown-400 dark:text-beige-500 line-through text-sm">
-                  ${product.originalPrice.toFixed(2)}
+                  {formatPriceWithCommas(usdToInr(product.originalPrice))}
                 </span>
               )}
             </div>
